@@ -73,6 +73,8 @@ Caused by: java.io.IOException: No space left on device
 </property>
 ```
 
+:warning: Note that even with this configuration set, Hadoop will still use `/tmp` to some extent, so make sure you clean it with `rm -rf /tmp/hadoop*`.
+
 ### Job in Hadoop 3 fails due to missing v2 class
 
 Error message:
