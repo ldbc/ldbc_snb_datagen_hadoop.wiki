@@ -73,7 +73,12 @@ Caused by: java.io.IOException: No space left on device
 </property>
 ```
 
-:warning: Note that even with this configuration set, Hadoop will still use `/tmp` to some extent, so make sure you clean it with `rm -rf /tmp/hadoop*`.
+:warning: Note that even with this configuration set, Hadoop will still use `/tmp` to some extent, occupying approx. 300 MB of space (for an SF1000) run in `/tmp/hadoop` and `/tmp/hadoop-unjar...`. The latter directory is [created by the `hadoop jar` command](https://mail-archives.apache.org/mod_mbox/hadoop-user/201410.mbox/%3CCAOcnVr2bd5mq+tEyrzpY5WWsaiLuvikme+qNVxUmiA4RvfTMkA@mail.gmail.com%3E) and changing it is non-trivial. Potential workarounds include:
+
+- Clean the Hadoop temporary files between runs with `rm -rf /tmp/hadoop*`.
+- Run Hadoop using the Docker image. This way, the `/tmp` directory will reside within the container.
+- [Mount `/tmp` to a different location](https://unix.stackexchange.com/a/5503/315847)
+- Experiment with other options to move the location of `hadoop jar`'s temporary directory.
 
 ### Job in Hadoop 3 fails due to missing v2 class
 
