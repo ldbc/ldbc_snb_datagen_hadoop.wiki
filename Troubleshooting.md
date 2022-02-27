@@ -64,7 +64,7 @@ Caused by: java.io.IOException: No space left on device
         ... 10 more
 ```
 
-**Solution:** To specify a location with ample space, set the value of `hadoop.tmp.dir` by adding the following property into `core-site.xml` file:
+**Solution:** To specify a location with ample space, set the value of `hadoop.tmp.dir` by adding the following property into the `core-site.xml` file:
 
 ```xml
 <property>
