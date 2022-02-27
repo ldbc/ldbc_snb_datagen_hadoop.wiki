@@ -230,6 +230,30 @@ Error: java.lang.RuntimeException: java.io.FileNotFoundException: File does not 
 
 :warning: No idea what's causing this so far.
 
+### `Error while doing final merge` exception
+
+```
+org.apache.hadoop.mapreduce.task.reduce.Shuffle$ShuffleError: Error while doing final merge
+```
+
+It's likely that Hadoop uses the default `/tmp` directory. Set an alternative temporary directory via the `core-site.xml` file's `hadoop.tmp.dir` configuration property.
+
+### `Error while doing final merge` exception
+
+```
+DiskChecker$DiskErrorException: Could not find any valid local directory for ...
+```
+
+It's likely that Hadoop uses the default `/tmp` directory. Set an alternative temporary directory via the `core-site.xml` file's `hadoop.tmp.dir` configuration property.
+
+### Invalid `mapreduce.cluster.local.dir` directory
+
+```
+java.io.IOException: No valid local directories in property: mapreduce.cluster.local.dir
+```
+
+The `hadoop.tmp.dir` configuration property in the `core-site.xml` file points to a location that does not exist.
+
 ### Additional settings
 
 You can try increasing the timeout (`mapreduce.task.timeout`) and the limit on job counters (`mapreduce.job.counters.limitmapreduce.job.counters.limit`) in the `mapred-site.xml` Hadoop configuration file.
